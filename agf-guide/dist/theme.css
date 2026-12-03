@@ -1,0 +1,122 @@
+:root {
+  --ink: #20202b;
+  --border: #e5e3ea;
+  --festival-line: linear-gradient(103deg, #00b0e5, #ec3faa);
+  --festival-spectrum: linear-gradient(133deg, #f5cd2e, #1f974d 26.04%, #5ac0c7 53.08%, #583680 77.6%, #c8316c);
+  --festival-button: linear-gradient(110deg, #4b327b 8%, #872f83 55%, #be367b);
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", Arial, sans-serif;
+  color: var(--ink);
+  background: white;
+}
+body { background: #fff; }
+.wrap { width: min(1180px, calc(100% - 64px)); }
+main.wrap { padding-bottom: 64px; }
+.site-header { color: #202020; background: #fff; border: 0; border-bottom: 1px solid #ecebf0; }
+.top { min-height: 84px; height: auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 32px; }
+.identity { justify-self: start; }
+.identity img { display: block; width: 76px; height: auto; }
+.site-nav { display: flex; align-items: center; gap: clamp(24px, 4vw, 62px); }
+.site-nav a { color: #202020; text-decoration: none; font-weight: 700; letter-spacing: -.04em; padding: 10px 0; }
+.site-nav a:hover, .site-nav a:focus-visible { color: #683576; background: var(--festival-spectrum) center calc(100% - 3px) / 100% 2px no-repeat; }
+.headtools { justify-self: end; }
+#openBrowse { background: var(--festival-button); border: none; color: #fff; border-radius: 999px; gap: 10px; padding: 12px 24px; font-size: 15px; font-weight: 750; }
+#openBrowse:hover { box-shadow: 0 3px 14px #70327738; }
+.menu-icon { width: 16px; height: 12px; border-block: 2px solid currentColor; position: relative; }
+.menu-icon::after { content: ""; position:absolute; left:0; right:0; top:3px; border-top:2px solid currentColor; }
+.pageheading {
+  position: relative; isolation:isolate; overflow:hidden;
+  min-height: 190px; margin: 25px 0; padding: 24px clamp(24px, 4vw, 54px);
+  border-radius: 22px; border: 1px solid #e7e8f3;
+  background: radial-gradient(ellipse at 68% 120%, #a7eaff 0%, transparent 52%), linear-gradient(103deg, #e9faff 1%, #f6f6ff 45%, #f6e8ff 75%, #ffe6f2 100%);
+  display: flex; align-items: center;
+}
+.pageheading::before { content:""; position:absolute; z-index:-1; right:8%; top:-165px; height:540px; width:28%; background:linear-gradient(100deg,#ffffff14,#ffffff96); transform:skewX(-24deg); border-inline:1px solid #ffffffad; }
+.pageheading::after { content:""; position:absolute; z-index:-1; inset:0 0 0 54%; opacity:.42; background-image:radial-gradient(#fff 1.15px,transparent 1.25px); background-size:8px 8px; }
+.hero-copy { z-index:1; }
+.pageheading h1 { color:#302747; font-size:clamp(32px,4.1vw,52px); line-height:1.16; letter-spacing:-.065em; font-weight:850; margin:0; }
+.pageheading .hero-date { display:flex; align-items:center; gap:5px; font-family:Arial,"Malgun Gothic",sans-serif; color:#423364; margin:14px 0 4px; font-size:clamp(17px,2vw,24px); font-weight:750; line-height:1.2; font-variant-numeric:tabular-nums; }
+.hero-date i { font-style:normal; margin:0 3px; }
+.hero-date span { display:inline-grid; place-items:center; border:1px solid #8d81a4; width:19px; height:19px; border-radius:50%; font-size:11px; }
+.pageheading .hero-venue { font-size:14px; font-weight:650; color:#534c63; margin:6px 0 0; }
+.festival-character { position:absolute; z-index:0; right:5%; top:-7px; width: max(34%,295px); height:auto; max-width:495px; pointer-events:none; }
+.mapcard, .features, #itinerary { scroll-margin-top: 18px; }
+.mapcard { border:1px solid #dedce6; border-radius:17px; background:#fff; overflow:hidden; box-shadow:0 4px 19px #45356808; }
+.maphead { padding:16px 22px; border-bottom:1px solid #efedf3; background:white; }
+.maphead h2, .features h2 { color:#272331; font-size:clamp(20px,2.1vw,27px); font-weight:800; line-height:1.3; letter-spacing:-.055em; margin:0; }
+.maphead h2::before, .features h2::before { content:""; background:var(--festival-line); display:inline-block; width:4px; height:.9em; border-radius:5px; margin-right:10px; vertical-align:-.01em; }
+#zoomvalue { color:#64596f; font-weight:700; font-variant-numeric:tabular-nums; }
+.viewport { background-color:#f8f8fb; background-image:radial-gradient(#d9d7e3 .9px,transparent .9px); background-size:11px 11px; padding:clamp(8px,1.5vw,20px); height:clamp(300px,56vw,698px); touch-action:pan-x pan-y; }
+#mapbox { box-shadow:0 2px 13px #48306415; }
+.mapfoot { padding:11px 18px; background:#fff; border-color:#eeeaf3; }
+.legend { font-weight:600; color:#504959; }
+.legend i { border-radius:50%; }
+.zoom { gap:5px; }
+.zoom button { border-radius:50%; width:35px; height:35px; background:#fff; color:#483660; border:1px solid #dcd6e6; }
+.zoom button:hover:enabled { background:#f5f0fc; border-color:#9e87b4; }
+.hot:focus-visible,.hot:hover,.hot.selected { outline-color:#48255d; }
+.hot[data-featured]::after { background:#523263; }
+.hot[data-featured]::before { border-top-color:#523263; }
+.hot.onroute { background:#e2f8ff55; outline-color:#006c8b; }
+.hot.interested:not(.onroute) { outline-color:#97266b; }
+.hot.onroute.interested { box-shadow:inset 0 0 0 2px #ce4e91; }
+.maplabel { background:#fff; border:1px solid #027497; color:#005d79; border-radius:6px; box-shadow:0 2px 6px #06475e25; }
+.maplabel.interest-label { color:#81205f; background:#fff8fc; border-color:#aa3f82; }
+.maplabel .label-symbols .star { color:#006c91; }
+.maplabel .label-symbols .heart { color:#a52471; }
+.label-hour { background:#dcf3ff; color:#004c67; }
+.leader { background:#507c89; }
+#spots[data-goods-mode="free"] .hot.match { outline-color:#036958; background:#a5e8cf68; }
+#spots[data-goods-mode="paid"] .hot.match { outline-color:#673478; background:#e9b7e568; }
+.features { margin-top:34px; }
+.features .guide-note { color:#625c6a; margin:7px 0 17px; line-height:1.5; }
+.cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:13px; }
+.gameguide { position:relative; display:flex; flex-direction:row; align-items:center; border:1px solid #e5e1eb; border-radius:14px; padding:10px; gap:12px; min-height:100px; background:#fff; transition:border-color .15s,box-shadow .15s; }
+.gameguide:hover, .gameguide:focus-visible { border-color:#ad7fb8; box-shadow:0 4px 15px #51366d14; }
+.gameguide img { width:35%; height:78px; object-fit:contain; border-radius:8px; background:#f9f8fb; }
+.gameguide div { min-width:0; padding:0; }
+.gameguide h3 { color:#292531; font-size:16px; line-height:1.4; letter-spacing:-.045em; margin:4px 0 3px; overflow-wrap:anywhere; }
+.gameguide small { color:#65606c; font-size:12px; line-height:1.4; }
+.gameguide .badge { border-radius:999px; padding:3px 8px; }
+#directory .zone-thumb { display:grid; place-items:center; color:#654d79; background:linear-gradient(115deg,#e7f6fc,#f4ecf7); font-size:18px; font-weight:800; }
+@media(max-width:760px) {
+  .wrap { width:calc(100% - 32px); }
+  .site-nav { gap:18px; }
+  .site-nav a { font-size:14px; }
+  .top { min-height:70px; gap:12px; }
+  .identity img { width:62px; }
+  #openBrowse { padding:10px 15px; }
+  .pageheading { min-height:156px; margin:18px 0; padding:20px 26px; }
+  .festival-character { right:0; width:38%; min-width:218px; top:0; }
+}
+@media(max-width:580px) {
+  .wrap { width:calc(100% - 24px); }
+  .top { grid-template-columns:1fr 1fr; gap:0; padding-top:7px; }
+  .identity img { width:58px; }
+  .headtools { grid-column:2; grid-row:1; }
+  .site-nav { grid-column:1/-1; grid-row:2; justify-content:space-between; gap:7px; }
+  .site-nav a { display:inline-flex; align-items:center; min-height:44px; font-size:13px; padding:8px 4px; }
+  #openBrowse { font-size:14px; padding:9px 17px; }
+  .pageheading { min-height:121px; margin:13px 0; padding:15px; border-radius:14px; }
+  .pageheading h1 { font-size:29px; }
+  .pageheading .hero-date { font-size:15px; gap:3px; margin-top:9px; }
+  .hero-date span { width:14px; height:14px; font-size:8px; }
+  .pageheading .hero-venue { font-size:12px; margin-top:4px; }
+  .festival-character { min-width:0; width:47%; top:auto; bottom:-4%; right:-1%; }
+  .mapcard { border-radius:13px; }
+  .maphead { padding:11px 12px; }
+  .maphead h2,.features h2 { font-size:19px; }
+  .viewport { height:clamp(211px,61vw,345px); padding:5px; }
+  .mapfoot { padding:7px 9px; }
+  .legend { gap:4px 8px; font-size:11px; }
+  .legend i { width:7px; height:7px; }
+  .zoom { gap:3px; }
+  .zoom button { width:30px; min-width:30px; height:30px; }
+  .features { margin-top:24px; }
+  .features .guide-note { font-size:12px; margin-bottom:12px; }
+  .cards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .gameguide { flex-direction:column; align-items:stretch; padding:8px; gap:7px; border-radius:11px; }
+  .gameguide img { width:100%; height:75px; }
+  .gameguide h3 { font-size:14px; }
+  .gameguide small { font-size:11px; }
+}
+@media(prefers-reduced-motion:reduce) { .gameguide { transition:none; } }

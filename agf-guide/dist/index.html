@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><title>AGF 2026 | 행사장 지도</title><link rel="icon" href="assets/agf-2026-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="itinerary.css"><link rel="stylesheet" href="detail.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="theme-panels.css"><link rel="stylesheet" href="theme-itinerary.css"></head>
+<body>
+<header class="site-header"><div class="wrap top">
+  <a class="identity" href="./" aria-label="AGF 2026 지도 처음으로"><img src="assets/agf-2026-logo.svg" alt="AGF 2026" width="79" height="60"></a>
+  <nav class="site-nav" aria-label="주 메뉴"><a href="#floor-map">행사장 지도</a><a href="#itinerary" id="itineraryLink">내 방문 일정</a><a href="#major-guides">주요 게임 부스</a></nav>
+  <div class="headtools"><button id="openBrowse" aria-haspopup="dialog" aria-controls="browseDrawer" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span>부스 찾기</button></div>
+</div></header>
+<main class="wrap"><div class="pageheading">
+  <div class="hero-copy"><h1>행사장 지도</h1><p class="hero-date"><time datetime="2026-12-04">2026.12.04</time><span>금</span><i>–</i><time datetime="2026-12-06">12.06</time><span>일</span></p><p class="hero-venue">킨텍스 제1전시장 1–5홀</p></div>
+  <img class="festival-character" src="assets/agf-2026-character.webp" alt="" width="1000" height="683">
+</div>
+<div class="workspace">
+<div class="left">
+<section class="mapcard" id="floor-map"><div class="maphead"><h2>부스 배치도</h2><div class="map-status"><button type="button" id="mapFilter" hidden></button><span id="zoomvalue">100%</span></div></div>
+<div class="viewport" id="viewport" tabindex="0" aria-label="부스 지도. 확대 후 스크롤하여 이동할 수 있습니다."><div id="mapbox"><img id="mapimage" alt="AGF 2026 행사장 부스 배치도"><div id="spots"></div><div id="maplabels"></div></div></div>
+<div class="mapfoot"><div class="legend"><span><i class="a"></i>게임</span><span><i class="b"></i>애니메이션</span><span><i class="c"></i>MD·피규어·출판</span><span><i class="d"></i>기타</span></div><div class="zoom"><button id="minus" aria-label="지도 축소">−</button><button id="plus" aria-label="지도 확대">+</button><button id="fit" title="전체 보기" aria-label="지도 전체 보기">⛶</button></div></div></section>
+<section id="itinerary" aria-label="내 방문 일정"></section>
+<section class="features" id="major-guides"><h2>주요 게임 부스 가이드</h2><p class="guide-note" id="guideNote"></p><div class="cards" id="guidecards"></div></section></div>
+
+</div></main>
+<dialog id="browseDrawer" aria-labelledby="browseTitle"><aside id="browse"><div class="browsehead"><div class="drawerhead"><h2 id="browseTitle">부스 찾기</h2><button id="closeBrowse" aria-label="부스 찾기 닫기">×</button></div><div class="search"><span aria-hidden="true">⚲</span><input type="search" id="query" placeholder="부스명 또는 번호 검색" aria-label="부스명 또는 번호 검색"></div><label for="category" class="sr">부스 분류</label><select id="category"><option value="">전체 카테고리</option><option value="A">게임</option><option value="B">애니메이션</option><option value="C">MD·피규어·출판</option><option value="D">기타</option><option value="etc">지도 추가 구역</option></select><label class="only"><input type="checkbox" id="onlyDetails"> 상세 정보만</label></div><div class="visitfilter"><div class="markfilters" role="group" aria-label="저장한 부스 필터"><label><input type="radio" name="markFilter" id="allMarks" checked> 전체</label><label class="visit-filter"><input type="radio" name="markFilter" id="onlyVisits"> ★ 들를 부스 <b id="visitCount">0</b></label><label class="interest-filter"><input type="radio" name="markFilter" id="onlyInterest"> ♥ 관심 부스 <b id="interestCount">0</b></label></div><div class="goods-filters" role="group" aria-label="굿즈 종류"><button type="button" id="freeGoods" aria-pressed="false">참가 특전 굿즈</button><button type="button" id="paidGoods" aria-pressed="false">유료 굿즈</button></div></div><div class="listhead"><b id="resultcount" aria-live="polite"></b><small>번호순</small></div><div id="directory"></div></aside></dialog>
+<dialog id="detail"><div class="detail-shell"><div class="detailbar"><b>부스 상세</b><button id="close" aria-label="상세 정보 닫기">×</button></div><div id="detailcontent" tabindex="0"></div></div></dialog>
+<dialog id="photo" aria-label="사진 확대"><div class="photohead"><b id="photoTitle"></b><button id="photoClose" aria-label="사진 닫기">×</button></div><img id="photoImage" alt=""></dialog>
+<script src="perks-games.js"></script><script src="perks-exhibitors.js"></script><script src="perks-other.js"></script><script src="events-games.js"></script><script src="events-exhibitors.js"></script><script src="booth-photos.js"></script><script src="exhibits-extra.js"></script><script src="showcase.js"></script><script src="event-photos.js"></script><script src="data.js"></script><script src="map-data.js"></script><script src="sources.js"></script><script src="booth-images.js"></script><script src="goods-major.js"></script><script src="goods-major-two.js"></script><script src="goods-nc.js"></script><script src="goods-user.js"></script><script src="goods-more.js"></script><script src="goods-extra.js"></script><script src="art-first.js"></script><script src="art-second.js"></script><script src="art-other.js"></script><script src="itinerary.js"></script><script src="app.js"></script></body></html>
+
+
+

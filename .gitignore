@@ -1,0 +1,9 @@
+/agf-guide/*
+!/agf-guide/dist/
+/*.tar.gz
+/*.apk
+__pycache__/
+*.pyc
+*.keystore
+*.jks
+*.p12
